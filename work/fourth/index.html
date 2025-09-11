@@ -48,6 +48,16 @@
     <script src="../../common/js/jquery.js"></script>
     <script>
       // 今回やるのはドロップメニューです。
+      $(document).ready(function() {
+        $('.menu__list > li').hover(
+          function() {
+            $(this).children('.menu__list__childList').stop(true, true).slideDown();
+          },
+        function() {
+            $(this).children('.menu__list__childList').stop(true, true).slideUp();
+          }
+        );
+      });
       // メニューをhoverすると隠れている中のメニューが表示され、メニューから離れると中のメニューが非表示されるプログラムです。
       // 処理は関数化し、hoverしたら用意した関数を呼び出すようにしてください。
       // [使用するメソッド]
