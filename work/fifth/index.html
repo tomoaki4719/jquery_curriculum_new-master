@@ -85,6 +85,26 @@
     <script src="../../common/js/jquery.js"></script>
     <script>
       // 今回やるのはフィルタリング機能です。
+      $(document).ready(function() {
+        function filterItems(){
+          let selected = $('.select-wrapper > .select').val();
+
+          $('.list > li').each(function(index, element) {
+            let category = $(element).data('category-type');
+
+            if(selected === 'all' || selected === category) {
+              $(element).show();
+            } else {
+              $(element).hide();
+            }
+          });
+        }
+
+        $('.select-wrapper > .select').change(function() {
+            filterItems();
+        });
+
+      });
       // selectボックスをクリックして言語を選び、その言語と関係のあるリストだけが表示されるプログラムです。
       // [処理の流れ]
       // ・セレクトボックスをクリックする。
