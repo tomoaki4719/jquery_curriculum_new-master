@@ -16,6 +16,81 @@
   <script src="../../common/js/jquery.js"></script>
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script>
+  $(document).ready(function(){
+
+    // 「ポケモンを探す」ボタン押下時
+    $('#wrapper').on("click", ".search-btn", async function() {
+      const maxPokemon = 151;
+      const randomId = Math.floor(Math.random() * maxPokemon) + 1;
+
+      // ポケモン情報取得
+      const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${randomId}`);
+      const data = await response.json();
+
+      // 日本語名取得
+      const speciesResponse = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${randomId}`);
+      const speciesData = await speciesResponse.json();
+      const jpNameObj = speciesData.names.find(n => n.language.name === "ja");
+      const jpName = jpNameObj ? jpNameObj.name : data.name; // 日本語名があれば使用、なければ英語名
+
+      // ポケモン出現画面
+      let encountHtml = `
+      <p class="name">${jpName}</p>
+        <div>
+          <img class="img" src="${data.sprites.front_default}" alt="${jpName}">
+        </div>
+        <div>
+          <button class="btn" id="catch">捕まえる</button>
+          <button class="btn" id="run">逃げる</button>
+        </div>
+      `;
+      $('#wrapper').html(encountHtml);
+    });
+
+    // 「捕まえる」ボタン押下時
+    $('#wrapper').on("click", "#catch", function(){
+      // ランダムで成功か失敗か
+      const isSuccess = Math.random() < 0.5; // 50%の確率
+
+      if(isSuccess){
+        // 成功画面
+        let doneHtml = `
+          <p class="name">ゲットしました！</p>
+          <div>
+            <img class="img" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="モンスターボール">
+          </div>
+          <button class="btn" id="back">戻る</button>
+        `;
+        $('#wrapper').html(doneHtml);
+
+      } else {
+        // 失敗画面
+        let failHtml = `
+          <p class="text">逃げられてしまった...</p>
+          <button class="btn" id="back">戻る</button>
+        `;
+        $('#wrapper').html(failHtml);
+      }
+
+      // 「戻る」ボタン押下で初期画面に戻る
+      $('#wrapper').on("click", "#back", function(){
+        $('#wrapper').html('<button class="btn search-btn">ポケモンを探す</button>');
+      });
+    });
+
+    // 「逃げる」ボタン押下時は失敗画面に遷移
+    $('#wrapper').on("click", "#run", function(){
+      let failHtml = `
+        <p class="text">逃げられてしまった...</p>
+        <button class="btn" id="back">戻る</button>
+      `;
+      $('#wrapper').html(failHtml);
+
+      $('#wrapper').on("click", "#back", function(){
+        $('#wrapper').html('<button class="btn search-btn">ポケモンを探す</button>');
+      });
+    });
+  });
   </script>
 
 </body>
